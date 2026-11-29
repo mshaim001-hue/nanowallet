@@ -58,7 +58,7 @@ object DemoNotifications {
         return cal.timeInMillis
     }
 
-    fun asPending(): List<PendingNotification> = samples.map {
+    fun asPending(): List<PendingNotification> = samples.filter { com.nanowallet.app.notif.MoneyFilter.looksLikeMoney(it.title + " " + it.text) }.map {
         PendingNotification(packageName = it.pkg, appLabel = it.bank, title = it.title, text = it.text, postedAt = timestamp(it), simulated = true)
     }
 

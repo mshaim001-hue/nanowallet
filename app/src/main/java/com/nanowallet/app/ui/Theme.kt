@@ -20,6 +20,8 @@ fun NanoWalletTheme(content: @Composable () -> Unit) {
             onPrimary = Color(0xFF04210F),
             background = Color(0xFF0B1110),
             surface = Color(0xFF121A18),
+            secondaryContainer = Color(0xFF1F4D33),
+            onSecondaryContainer = Color(0xFFDCFCE7),
             surfaceVariant = Color(0xFF1A2421),
             onSurface = Color(0xFFE7EEEA),
             onSurfaceVariant = Color(0xFF9FB0A8),

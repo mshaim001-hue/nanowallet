@@ -14,7 +14,7 @@ class NanoWalletApp : Application() {
         super.onCreate()
         FirebaseApp.initializeApp(this)
         // Firebase AI Logic requires App Check. Debug provider in debug builds, Play Integrity in release.
-        AppCheckSetup.install()
+        AppCheckSetup.install(this)
         repository = WalletRepository(this)
         Log.i("NanoWallet", "Firebase + App Check initialised")
     }

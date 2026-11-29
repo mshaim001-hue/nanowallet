@@ -117,6 +117,15 @@ fun WalletScreen(vm: WalletViewModel, requestPostNotifications: () -> Unit) {
                     processing.lastOrigin?.let { Spacer(Modifier.height(6.dp)); OriginBadge(it) }
                 }
             }
+            processing.lastError?.let { err ->
+                if (!processing.running) item {
+                    Text(
+                        "Model unreachable, parsed with local rules. Last error: ${err.take(120)}",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = RulesColor,
+                    )
+                }
+            }
             item { PeriodRow(period, vm::setPeriod) }
             item { TotalsCard(summary) }
             item { ActionsRow(onSimulate = vm::simulate, onAnalyze = vm::analyze, onClear = vm::clear, analyzing = analyzing) }

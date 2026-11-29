@@ -11,6 +11,7 @@ plugins {
 // Dev-only values from local.properties (git-ignored). All optional:
 //   nanowallet.cloudModel=gemini-3.5-flash-lite   # cloud model for fallback + month analysis
 //   nanowallet.inferenceMode=PREFER_ON_DEVICE     # PREFER_ON_DEVICE | PREFER_IN_CLOUD | ONLY_ON_DEVICE | ONLY_IN_CLOUD
+//   nanowallet.appCheckDebugToken=<uuid>          # debug builds only, see buildTypes.debug
 val localProps = Properties().apply {
     val f = rootProject.file("local.properties")
     if (f.exists()) f.inputStream().use { load(it) }
@@ -44,7 +45,14 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Optional fixed App Check debug token (register it ONCE in Firebase console > App Check >
+            // Manage debug tokens). Lets every install of this debug APK (emulator, test phone, judges)
+            // pass App Check. Leave unset to get the SDK's random per-install token.
+            buildConfigField("String", "APP_CHECK_DEBUG_TOKEN", "\"${devValue("nanowallet.appCheckDebugToken", "")}\"")
+        }
         release {
+            buildConfigField("String", "APP_CHECK_DEBUG_TOKEN", "\"\"")
             isMinifyEnabled = false
         }
     }
