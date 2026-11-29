@@ -23,8 +23,11 @@ data class PendingNotification(
     val simulated: Boolean = false,
 )
 
-/** Where a result came from: shown as a badge on every transaction and on the insights card. */
-enum class Origin { ON_DEVICE, IN_CLOUD, LOCAL_RULES }
+/**
+ * Where a result came from: shown as a badge on every transaction and on the insights card.
+ * ON_DEVICE / IN_CLOUD / LOCAL_RULES are auto-parsed bank pushes; MANUAL is cash typed in by the user.
+ */
+enum class Origin { ON_DEVICE, IN_CLOUD, LOCAL_RULES, MANUAL }
 
 enum class TxType { EXPENSE, INCOME }
 

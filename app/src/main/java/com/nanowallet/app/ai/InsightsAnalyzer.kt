@@ -21,7 +21,8 @@ class InsightsAnalyzer {
     companion object {
         fun buildPrompt(s: Summary, periodLabel: String): String = buildString {
             appendLine("You are a friendly, concise personal finance coach. Below are AGGREGATED spending stats for $periodLabel")
-            appendLine("from the user's bank notifications across several cards. Write: 1) a 2-sentence summary,")
+            appendLine("from the user's bank notifications across several cards plus cash they logged by hand (account \"Cash\").")
+            appendLine("Write: 1) a 2-sentence summary,")
             appendLine("2) three specific insights with numbers, 3) one practical saving tip. Plain text, short bullets, no markdown headers.")
             appendLine()
             s.byCurrency.forEach { (cur, t) ->
@@ -29,6 +30,10 @@ class InsightsAnalyzer {
             }
             appendLine("Expenses by category (main currency ${s.mainCurrency}):")
             s.byCategory.forEach { appendLine("- ${it.label}: ${fmt(it.amount)} (${it.count} tx)") }
+            if (s.incomeByCategory.isNotEmpty()) {
+                appendLine("Income by category:")
+                s.incomeByCategory.forEach { appendLine("- ${it.label}: ${fmt(it.amount)} (${it.count} tx)") }
+            }
             appendLine("Expenses by card/account:")
             s.byAccount.forEach { appendLine("- ${it.label}: ${fmt(it.amount)} (${it.count} tx)") }
             appendLine("Top merchants:")

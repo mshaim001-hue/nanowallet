@@ -9,6 +9,8 @@ import com.nanowallet.app.ai.Insights
 import com.nanowallet.app.ai.InsightsAnalyzer
 import com.nanowallet.app.ai.NanoState
 import com.nanowallet.app.ai.OnDeviceModelManager
+import com.nanowallet.app.data.TransactionEntity
+import com.nanowallet.app.data.TxType
 import com.nanowallet.app.demo.DemoNotifications
 import com.nanowallet.app.notif.BankNotificationListener
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -29,8 +31,8 @@ class WalletViewModel(app: Application) : AndroidViewModel(app) {
     val strictPrivacy = repo.strictPrivacy
     val nanoState: StateFlow<NanoState> = nano.state
 
-    private val _period = MutableStateFlow(Period.MONTH)
-    val period = _period.asStateFlow()
+    private val _range = MutableStateFlow(PeriodRange())
+    val range = _range.asStateFlow()
 
     private val _listenerEnabled = MutableStateFlow(false)
     val listenerEnabled = _listenerEnabled.asStateFlow()
@@ -52,7 +54,11 @@ class WalletViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch { nano.refreshAndDownloadIfNeeded() }
     }
 
-    fun setPeriod(p: Period) { _period.value = p }
+    fun setMode(mode: PeriodMode) { if (_range.value.mode != mode) { _range.value = PeriodRange(mode); _insights.value = null } }
+    fun stepPeriod(delta: Int) {
+        val next = _range.value.step(delta)
+        if (next != _range.value) { _range.value = next; _insights.value = null }
+    }
     fun setStrictPrivacy(on: Boolean) = repo.setStrictPrivacy(on)
     fun dismissMessage() { _message.value = null }
 
@@ -68,15 +74,30 @@ class WalletViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** "−" / "+" buttons: a cash expense or income, stored next to the parsed bank pushes. */
+    fun addManual(type: TxType, amount: Double, currency: String, category: String, note: String, timestamp: Long) =
+        viewModelScope.launch {
+            repo.addManual(type, amount, currency, category, note, timestamp)
+            _insights.value = null // totals changed; old insights are stale
+            // Jump to the period that contains the entry so the user sees it land on the donut.
+            if (!_range.value.contains(timestamp)) _range.value = PeriodRange(_range.value.mode)
+        }
+
+    fun delete(tx: TransactionEntity) = viewModelScope.launch {
+        repo.deleteTransaction(tx.id); _insights.value = null
+        _message.value = "Deleted ${money(tx.amount, tx.currency)}"
+    }
+
     fun clear() = viewModelScope.launch {
         repo.clearAll(); _insights.value = null
     }
 
     fun analyze() = viewModelScope.launch {
-        val summary = Summary.of(transactions.value, _period.value)
+        val range = _range.value
+        val summary = Summary.of(transactions.value, range)
         if (summary.count == 0) { _message.value = "No transactions in this period yet"; return@launch }
         _analyzing.value = true
-        analyzer.analyze(summary, _period.value.label.lowercase())
+        analyzer.analyze(summary, range.label().lowercase())
             .onSuccess { _insights.value = it }
             .onFailure { _message.value = "Analysis failed: ${it.message ?: it.javaClass.simpleName}" }
         _analyzing.value = false

@@ -2,6 +2,7 @@ package com.nanowallet.app.data
 
 import android.content.Context
 import android.util.Log
+import androidx.core.content.edit
 import com.nanowallet.app.ai.Direction
 import com.nanowallet.app.ai.TransactionParser
 import kotlinx.coroutines.CoroutineScope
@@ -46,7 +47,7 @@ class WalletRepository(context: Context) {
     val pendingCount: Flow<Int> = dao.pendingCount()
 
     fun setStrictPrivacy(on: Boolean) {
-        prefs.edit().putBoolean(KEY_STRICT, on).apply()
+        prefs.edit { putBoolean(KEY_STRICT, on) }
         _strictPrivacy.value = on
     }
 
@@ -96,10 +97,43 @@ class WalletRepository(context: Context) {
         Log.i("NanoWallet.Repo", "Processed ${items.size} notifications, skipped ${state.skipped}")
     }
 
+    /**
+     * Manual cash entry ("−" / "+" buttons). Stored in the same table as auto-parsed pushes, so it flows
+     * into every total, the donut, category breakdowns and the month insights aggregates. No model call:
+     * the user typed it, so there is nothing to parse.
+     */
+    suspend fun addManual(
+        type: TxType,
+        amount: Double,
+        currency: String,
+        category: String,
+        note: String,
+        timestamp: Long,
+    ): Long = dao.insert(
+        TransactionEntity(
+            type = type,
+            amount = amount,
+            currency = currency,
+            merchant = note.trim(),
+            category = category,
+            account = CASH_ACCOUNT,
+            bankApp = CASH_ACCOUNT,
+            timestamp = timestamp,
+            origin = Origin.MANUAL,
+            latencyMs = 0,
+            simulated = false,
+        ),
+    )
+
+    suspend fun deleteTransaction(id: Long) = dao.deleteTransaction(id)
+
     suspend fun clearAll() {
         dao.clearTransactions(); dao.clearPending()
         _processing.value = ProcessingState()
     }
 
-    private companion object { const val KEY_STRICT = "strict_privacy" }
+    companion object {
+        const val CASH_ACCOUNT = "Cash"
+        private const val KEY_STRICT = "strict_privacy"
+    }
 }

@@ -32,6 +32,9 @@ interface WalletDao {
     @Query("SELECT * FROM transactions ORDER BY timestamp DESC")
     fun transactions(): Flow<List<TransactionEntity>>
 
+    @Query("DELETE FROM transactions WHERE id = :id")
+    suspend fun deleteTransaction(id: Long)
+
     @Query("DELETE FROM transactions")
     suspend fun clearTransactions()
 

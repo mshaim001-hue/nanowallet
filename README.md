@@ -9,6 +9,10 @@ Jusan, Revolut and so on. People with several banks and cards never see the whol
 notifications, turns each one into a structured transaction **with Gemini Nano on the phone**, and shows
 one dashboard across all banks and cards. The raw notification text stays on the device.
 
+Cash has no push, so the red **−** and green **+** buttons add cash expenses and income by hand (keypad, category,
+note, date). They are stored next to the parsed pushes with a `MANUAL` badge and count in every total, the category
+ring and the month insights.
+
 ## How it uses Firebase AI Logic (hybrid inference)
 
 | Step | Where it runs | Firebase AI Logic mode |
@@ -42,7 +46,10 @@ app/src/main/java/com/nanowallet/app/
   notif/MoneyFilter.kt       only money-looking notifications are kept (chats, OTP codes are ignored)
   data/                      Room: pending queue + transactions, WalletRepository (parsing loop)
   demo/DemoNotifications.kt  "Simulate": 16 realistic bank pushes (RU/EN, 5 banks, promo + OTP that must be ignored)
-  ui/                        Jetpack Compose + Material 3 dashboard
+  ui/WalletScreen.kt         Compose + Material 3 main screen: period tabs, balance, category ring, list, AI cards
+  ui/DonutChart.kt           Canvas ring chart (no chart library)
+  ui/EntryScreen.kt          manual cash expense / income entry (Origin.MANUAL)
+  ui/Categories.kt           shared category set (keys = the parser's Category enum)
 app/src/debug|release/.../AppCheckSetup.kt   App Check: debug provider / Play Integrity
 ```
 
@@ -66,8 +73,8 @@ Gemini Nano is available on supported devices (e.g. Pixel 9/10, Galaxy S25 serie
 ## Try it
 
 1. Install, tap **Grant notification access**, enable NanoWallet.
-2. Tap **Simulate**: 16 demo bank pushes are posted as real notifications, captured by the listener and parsed.
-3. Pick a period and tap **Analyze month**.
+2. Tap **Simulate** (bell icon in the header): 16 demo bank pushes are posted as real notifications, captured by the listener and parsed.
+3. Add some cash with **−** / **+**, pick a period (Day / Week / Month / Year / All, swipe the ring to step) and tap **Analyze month**.
 4. Toggle **Strict on-device mode** to guarantee nothing leaves the phone.
 
 Unit tests: `./gradlew testDebugUnitTest` (rule parser, money filter, redaction).
