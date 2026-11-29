@@ -254,7 +254,12 @@ private fun TotalsCard(s: Summary) {
         if (others.isNotEmpty()) {
             Spacer(Modifier.height(8.dp))
             Text(
-                "Also: " + others.entries.joinToString(" · ") { (c, t) -> "${money(t.expense, c)} spent, ${money(t.income, c)} received" },
+                "Also: " + others.entries.joinToString(" · ") { (c, t) ->
+                    listOfNotNull(
+                        if (t.expense > 0) "${money(t.expense, c)} spent" else null,
+                        if (t.income > 0) "${money(t.income, c)} received" else null,
+                    ).joinToString(", ")
+                },
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

@@ -69,3 +69,13 @@ class ParsingTest {
         assertTrue("parsed ${parsed.size}", parsed.size >= 12)
     }
 }
+
+class MerchantTest {
+    @org.junit.Test fun merchantStopsAtSentenceEnd() {
+        val p = RuleBasedParser.parse("Kaspi Gold", "Покупка 18 990 ₸ в TECHNODOM. Карта *4417", "Kaspi.kz")!!
+        org.junit.Assert.assertEquals("TECHNODOM", p.merchant)
+        val r = RuleBasedParser.parse("Revolut", "You paid €12.50 at Spotify. Card ··3390", "Revolut")!!
+        org.junit.Assert.assertEquals("Spotify", r.merchant)
+        org.junit.Assert.assertEquals("Revolut *3390", r.account)
+    }
+}

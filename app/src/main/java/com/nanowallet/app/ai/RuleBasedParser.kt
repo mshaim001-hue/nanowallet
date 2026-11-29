@@ -10,7 +10,7 @@ object RuleBasedParser {
             "(?:(?<num2>\\d[\\d\\s ]*(?:[.,]\\d{1,2})?)\\s?(?<cur2>₸|тг\\.?|тенге|KZT|USD|EUR|RUB|руб\\.?|₽|\\$|€))",
         RegexOption.IGNORE_CASE,
     )
-    private val cardRe = Regex("(?:\\*|•{1,4}|x{2,4}|\\.{2,4})\\s?(\\d{4})", RegexOption.IGNORE_CASE)
+    private val cardRe = Regex("(?:\\*|[•·]{1,4}|x{2,4}|\\.{2,4})\\s?(\\d{4})", RegexOption.IGNORE_CASE)
 
     private val incomeWords = listOf(
         "пополнен", "поступлен", "получили", "начислен", "зачислен", "перевод от", "получен", "зарплат", "кешбэк", "кэшбэк", "возврат",
@@ -80,7 +80,7 @@ object RuleBasedParser {
         else -> raw.uppercase()
     }
 
-    private val merchantRe = Regex("(?:\\bв\\s|\\bat\\s|\\bto\\s|\\bfrom\\s|\\bот\\s|—\\s|-\\s)([A-ZА-ЯЁ0-9][\\w .&'-]{1,30})")
+    private val merchantRe = Regex("(?:\\bв\\s|\\bat\\s|\\bto\\s|\\bfrom\\s|\\bот\\s|—\\s|-\\s)([A-ZА-ЯЁ0-9][\\p{L}\\p{N}_ &'-]{1,30})")
     private fun guessMerchant(text: String): String =
         merchantRe.find(text)?.groupValues?.get(1)?.trim()?.trimEnd('.', ',') ?: ""
 }
