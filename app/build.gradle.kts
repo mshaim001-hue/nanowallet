@@ -63,6 +63,7 @@ android {
 kotlin {
     compilerOptions {
         jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+        optIn.add("com.google.firebase.ai.type.PublicPreviewAPI")
     }
 }
 
