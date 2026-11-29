@@ -13,7 +13,7 @@ object RuleBasedParser {
     private val cardRe = Regex("(?:\\*|•{1,4}|x{2,4}|\\.{2,4})\\s?(\\d{4})", RegexOption.IGNORE_CASE)
 
     private val incomeWords = listOf(
-        "пополнен", "поступлен", "зачислен", "перевод от", "получен", "зарплат", "кешбэк", "кэшбэк", "возврат",
+        "пополнен", "поступлен", "получили", "начислен", "зачислен", "перевод от", "получен", "зарплат", "кешбэк", "кэшбэк", "возврат",
         "received", "credited", "deposit", "salary", "refund", "cashback", "top-up", "topped up", "income",
     )
     private val expenseWords = listOf(
