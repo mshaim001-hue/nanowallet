@@ -1,0 +1,35 @@
+# Build outputs
+*.iml
+.gradle/
+build/
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Secrets / project-specific config -- NEVER commit these
+local.properties
+app/google-services.json
+google-services.json
+*.jks
+*.keystore
+keystore.properties
+.env
+.env.*
+**/service-account*.json
+**/*-adminsdk-*.json
+appcheck-debug-token*
+
+# OS
+.DS_Store
+
+# local test logs
+emulator-logcat.txt
+runtime-test-logcat.txt
+*-logcat.txt
+emulator-boot.log
+local-logs/
