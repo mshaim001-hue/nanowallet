@@ -37,8 +37,8 @@ android {
         applicationId = "com.nanowallet.app"
         minSdk = 26 // required by firebase-ai-ondevice (ML Kit Prompt API)
         targetSdk = 36
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "1.0.0"
 
         buildConfigField("String", "CLOUD_MODEL", "\"${devValue("nanowallet.cloudModel", "gemini-3.5-flash-lite")}\"")
         buildConfigField("String", "INFERENCE_MODE", "\"${devValue("nanowallet.inferenceMode", "PREFER_ON_DEVICE")}\"")

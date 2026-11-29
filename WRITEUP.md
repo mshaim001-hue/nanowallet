@@ -2,9 +2,9 @@
 
 NanoWallet is a private expense and income wallet built from bank push notifications. A `NotificationListenerService` (`BankNotificationListener`) captures incoming notification text on the device. A local pre-filter (`MoneyFilter`) drops chats, OTP codes, and promos, so only money-looking messages are queued on-device in Room.
 
-The thesis is on-device first: Gemini Nano, via Firebase AI Logic hybrid inference, parses each notification into a structured transaction on the phone. Unredacted bank text is never sent off the device. Cloud Gemini is a fallback for parsing when Nano is unavailable, and the preferred model for monthly insights, used only on aggregates. The intended demo device is a Samsung Galaxy S25 Ultra with Gemini Nano v4. The submitted build is a debug APK with Firebase App Check in debug mode and a registered debug token.
+The thesis is on-device first: Gemini Nano, via Firebase AI Logic hybrid inference, parses each notification into a structured transaction on the phone. Unredacted bank text is never sent off the device. Cloud Gemini is a fallback for parsing when Nano is unavailable, and the preferred model for monthly insights, used only on aggregates. Target devices are Android phones with Gemini Nano available through AICore; on any other phone the same `PREFER_ON_DEVICE` call transparently uses cloud Gemini. The submitted test build is a debug APK with Firebase App Check in debug mode and a registered debug token (accepted by the hackathon rules); the token is never committed to the repository.
 
-Dependencies are `firebase-ai:18.2.0` and `firebase-ai-ondevice:16.0.0-beta08`, using the Gemini Developer API backend. No API key is embedded in the app.
+Dependencies are `firebase-ai:18.2.0` and `firebase-ai-ondevice:16.0.0-beta08`, using the Gemini Developer API backend (`Firebase.ai(backend = GenerativeBackend.googleAI())`). No API key is embedded in the app.
 
 ## How hybrid inference is used
 

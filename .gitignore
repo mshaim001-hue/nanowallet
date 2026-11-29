@@ -33,3 +33,6 @@ runtime-test-logcat.txt
 *-logcat.txt
 emulator-boot.log
 local-logs/
+
+# backups of Firebase config
+google-services.json.*
