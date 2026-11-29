@@ -4,7 +4,7 @@
 
 Built for the **#BuildHybridAI 2026** hackathon (Android). License: [Apache-2.0](LICENSE).
 
-- Demo video (≤ 3 min, English): **https://youtu.be/TBD** <!-- replace after YouTube upload -->
+- Demo video (≤ 3 min, English): **https://youtu.be/sWHeb36u5o4** <!-- replace after YouTube upload -->
 - Test build (APK): **https://github.com/mshaim001-hue/nanowallet/releases/download/v1.0/NanoWallet-v1.0.apk**
 
 ## The problem
